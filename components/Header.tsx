@@ -37,6 +37,17 @@ export default function Header({ brandName = 'Casa Maiz' }: { brandName?: string
           {brandName}<span className="font-serif italic font-normal text-rust">.</span>
         </Link>
 
+        <Link
+          href="/reserve"
+          className={`btn shrink-0 justify-self-end !min-h-0 !px-3 !py-3 !text-[9px] !tracking-[0.14em] md:order-3 md:!px-6 md:!py-4 md:!text-[10px] md:!tracking-[0.18em] ${
+            onLightSurface ? 'btn-dark text-ink' : 'btn-light border-bone text-bone'
+          }`}
+          data-cursor="BOOK"
+        >
+          <span>Reservar</span>
+          <span aria-hidden className="hidden sm:inline">-&gt;</span>
+        </Link>
+
         <ul className={`col-span-2 grid min-w-0 grid-cols-4 items-center rounded-full border px-2 py-2 text-center font-mono text-[8px] uppercase tracking-[0.1em] sm:text-[9px] sm:tracking-[0.14em] md:col-span-1 md:flex md:w-auto md:justify-center md:gap-8 md:border-0 md:px-0 md:py-0 md:text-[10px] md:tracking-[0.22em] ${
           onLightSurface ? 'border-ink/12 bg-bone/70 text-ink/65' : 'border-bone/18 bg-ink/30 text-bone/72'
         }`}
@@ -46,17 +57,6 @@ export default function Header({ brandName = 'Casa Maiz' }: { brandName?: string
           <li className="min-w-0"><Link className="block truncate px-1 py-1" href="/#chef" data-cursor="MEET">Cocina</Link></li>
           <li className="min-w-0"><Link className="block truncate px-1 py-1" href="/#contact" data-cursor="HELLO">Contacto</Link></li>
         </ul>
-
-        <Link
-          href="/reserve"
-          className={`btn shrink-0 justify-self-end !min-h-0 !px-3 !py-3 !text-[9px] !tracking-[0.14em] md:!px-6 md:!py-4 md:!text-[10px] md:!tracking-[0.18em] ${
-            onLightSurface ? 'btn-dark text-ink' : 'btn-light border-bone text-bone'
-          }`}
-          data-cursor="BOOK"
-        >
-          <span>Reservar</span>
-          <span aria-hidden className="hidden sm:inline">-&gt;</span>
-        </Link>
       </nav>
     </motion.header>
   )
