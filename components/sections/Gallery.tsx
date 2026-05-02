@@ -22,7 +22,7 @@ export default function Gallery({ tenant }: { tenant: Tenant }) {
           </h2>
           <p className="hidden md:block col-span-3 text-sm leading-relaxed text-ink/65">
             La misma direccion visual sirve para cada subdominio, pero el nombre,
-            ciudad y datos del cliente cambian con la URL.
+            ciudad, barrio y datos del cliente cambian con la URL.
           </p>
         </div>
 

@@ -2,17 +2,17 @@ import Link from 'next/link'
 import type { Tenant } from '@/lib/tenant'
 
 const fallbackTenant: Tenant = {
-  slug: 'casa-maiz',
-  name: 'Casa Maiz',
-  city: 'CDMX',
-  area: 'Roma Norte',
-  phone: '+52 55 1234 9876',
-  phoneHref: '+525512349876',
-  email: 'reservas@casa-maiz.mx',
-  address: 'Colima 184, Roma Norte, CDMX',
-  hours: 'Mar - Dom / 13:00 - 23:30',
-  cuisine: 'Cocina mexicana de barrio',
-  established: 'Est. 2021',
+  slug: 'casa-brasa',
+  name: 'Casa Brasa',
+  city: 'Madrid',
+  area: 'Chueca',
+  phone: '+34 91 234 5678',
+  phoneHref: '+34912345678',
+  email: 'reservas@casabrasa.es',
+  address: 'Calle del Barquillo 18, 28004 Madrid',
+  hours: 'Mar - Dom / 13:30 - 00:00',
+  cuisine: 'Cocina espanola de brasa',
+  established: 'Est. 2020',
 }
 
 export default function Footer({ tenant = fallbackTenant }: { tenant?: Tenant }) {
@@ -26,8 +26,8 @@ export default function Footer({ tenant = fallbackTenant }: { tenant?: Tenant })
               {tenant.name}<span className="font-serif italic font-normal text-rust">.</span>
             </Link>
             <p className="mt-6 max-w-[34ch] text-sm text-bone/60 leading-relaxed">
-              {tenant.cuisine} en {tenant.area}. Una web lista para mostrarse en
-              {` ${tenant.slug}.esteban-dev.com`}.
+              {tenant.cuisine} en {tenant.area}. Reservas, carta y sobremesa en
+              una experiencia pensada para verse bien en cualquier pantalla.
             </p>
           </div>
 
@@ -66,7 +66,7 @@ export default function Footer({ tenant = fallbackTenant }: { tenant?: Tenant })
           </p>
           <div className="flex flex-col md:items-end gap-1 label-light">
             <span>{year} {tenant.name} / {tenant.city}</span>
-            <span>Demo multi-cliente / esteban-dev.com</span>
+            <span>Demo restaurantes Espana / esteban-dev.com</span>
           </div>
         </div>
       </div>

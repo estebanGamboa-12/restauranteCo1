@@ -6,31 +6,31 @@ import Link from 'next/link'
 const DISHES = [
   {
     n: '01',
-    name: 'Taco de rib eye al carbon',
-    sub: 'Tortilla azul / salsa tatemada / cebolla curtida',
-    img: 'https://images.unsplash.com/photo-1613514785940-daed07799d9b?w=1200&q=80',
-    href: '/menu#taco-rib-eye',
+    name: 'Croqueta de jamon iberico',
+    sub: 'Bechamel lenta / papada / pan crujiente',
+    img: 'https://images.unsplash.com/photo-1559847844-5315695dadae?w=1200&q=80',
+    href: '/menu#croqueta-jamon',
   },
   {
     n: '02',
-    name: 'Tostada de atun y chile morita',
-    sub: 'Aguacate / ajonjoli / limon verde',
-    img: 'https://images.unsplash.com/photo-1513456852971-30c0b8199d4d?w=1200&q=80',
-    href: '/menu#tostada-atun',
+    name: 'Tortilla jugosa',
+    sub: 'Patata agria / cebolla confitada / yema',
+    img: 'https://images.unsplash.com/photo-1604909052743-94e838986d24?w=1200&q=80',
+    href: '/menu#tortilla-jugosa',
   },
   {
     n: '03',
-    name: 'Aguachile de mercado',
-    sub: 'Pepino / cilantro / aceite de chile',
-    img: 'https://images.unsplash.com/photo-1565299585323-38d6b0865b47?w=1200&q=80',
-    href: '/menu#aguachile-mercado',
+    name: 'Pulpo a la brasa',
+    sub: 'Pimenton / patata rota / aceite de oliva',
+    img: 'https://images.unsplash.com/photo-1625944230945-1b7dd3b949ab?w=1200&q=80',
+    href: '/menu#pulpo-brasa',
   },
   {
     n: '04',
-    name: 'Flan de cajeta quemada',
-    sub: 'Sal de Colima / crema fresca / nuez',
-    img: 'https://images.unsplash.com/photo-1551024506-0bccd828d307?w=1200&q=80',
-    href: '/menu#flan-cajeta',
+    name: 'Tarta de queso tostada',
+    sub: 'Centro cremoso / sal / nata fresca',
+    img: 'https://images.unsplash.com/photo-1533134242443-d4fd215305ad?w=1200&q=80',
+    href: '/menu#tarta-queso',
   },
 ]
 
@@ -41,7 +41,7 @@ export default function Dishes() {
     <section className="bg-bone py-24 md:py-40">
       <div className="container-x">
         <div className="grid grid-cols-12 gap-6 mb-12 md:mb-24">
-          <span className="label col-span-12 md:col-span-3">(02) Antojos</span>
+          <span className="label col-span-12 md:col-span-3">(02) Platos</span>
           <h2 className="col-span-12 md:col-span-9 display text-[clamp(40px,7vw,128px)]">
             Platos para <em>pedir</em><br />al centro<span className="text-rust">.</span>
           </h2>
@@ -92,7 +92,7 @@ export default function Dishes() {
         <div className="mt-12 md:mt-24 flex flex-col md:flex-row items-start md:items-end justify-between gap-6">
           <p className="max-w-[42ch] text-base md:text-lg leading-relaxed text-ink/70">
             La carta cambia con temporada y mercado, pero siempre deja claro lo
-            importante: maiz, fuego, salsas y platos que se comparten facil.
+            importante: producto, brasa, buen pan y platos que se comparten facil.
           </p>
           <Link href="/menu" className="btn btn-dark text-ink" data-cursor="VIEW">
             <span>Ver carta completa</span>

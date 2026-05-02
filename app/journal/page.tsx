@@ -8,12 +8,12 @@ import { getTenant } from '@/lib/tenant'
 export const metadata: Metadata = {
   title: 'Historias',
   description:
-    'Agenda, cocina y novedades de Casa Maiz.',
+    'Agenda, cocina y novedades de Casa Brasa.',
   alternates: { canonical: '/journal' },
   openGraph: {
-    title: 'Historias / Casa Maiz',
+    title: 'Historias / Casa Brasa',
     description:
-      'Agenda, cocina y novedades de Casa Maiz.',
+      'Agenda, cocina y novedades de Casa Brasa.',
   },
 }
 
@@ -30,7 +30,7 @@ export default function JournalPage() {
             Lo que<br /><em>se cocina</em><span className="text-rust">.</span>
           </h1>
           <p className="mt-10 max-w-[52ch] text-base md:text-lg leading-relaxed text-ink/70">
-            Noches especiales, platos que vuelven, salsas de temporada y planes
+            Noches especiales, platos que vuelven, producto de temporada y planes
             para sentarse sin prisa.
           </p>
         </section>

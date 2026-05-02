@@ -7,66 +7,66 @@ import { getTenant } from '@/lib/tenant'
 export const metadata: Metadata = {
   title: 'Menu',
   description:
-    'Carta mexicana para compartir: tacos, tostadas, brasas, salsas y postres de casa.',
+    'Carta espanola para compartir: croquetas, tortilla, brasa, arroces y postres de casa.',
   alternates: { canonical: '/menu' },
 }
 
 const COURSES = [
   {
-    id: 'guacamole-temporada',
+    id: 'croqueta-jamon',
     n: '01',
-    name: 'Guacamole de temporada',
-    sub: 'Totopos / chile serrano / aceite de cilantro',
-    price: '$145',
+    name: 'Croqueta de jamon iberico',
+    sub: 'Bechamel lenta / papada / pan crujiente',
+    price: '4€',
+    img: 'https://images.unsplash.com/photo-1559847844-5315695dadae?w=900&q=80',
+  },
+  {
+    id: 'tortilla-jugosa',
+    n: '02',
+    name: 'Tortilla jugosa',
+    sub: 'Patata agria / cebolla confitada / yema',
+    price: '14€',
     img: 'https://images.unsplash.com/photo-1604909052743-94e838986d24?w=900&q=80',
   },
   {
-    id: 'tostada-atun',
-    n: '02',
-    name: 'Tostada de atun y morita',
-    sub: 'Aguacate / ajonjoli / limon verde',
-    price: '$185',
-    img: 'https://images.unsplash.com/photo-1513456852971-30c0b8199d4d?w=900&q=80',
-  },
-  {
-    id: 'aguachile-mercado',
+    id: 'pulpo-brasa',
     n: '03',
-    name: 'Aguachile de mercado',
-    sub: 'Pepino / cebolla morada / chile chiltepin',
-    price: '$210',
-    img: 'https://images.unsplash.com/photo-1565299585323-38d6b0865b47?w=900&q=80',
+    name: 'Pulpo a la brasa',
+    sub: 'Pimenton / patata rota / aceite de oliva',
+    price: '24€',
+    img: 'https://images.unsplash.com/photo-1625944230945-1b7dd3b949ab?w=900&q=80',
   },
   {
-    id: 'taco-rib-eye',
+    id: 'arroz-setas',
     n: '04',
-    name: 'Taco de rib eye al carbon',
-    sub: 'Tortilla azul / salsa tatemada',
-    price: '$95',
-    img: 'https://images.unsplash.com/photo-1613514785940-daed07799d9b?w=900&q=80',
+    name: 'Arroz meloso de setas',
+    sub: 'Caldo tostado / parmesano / tomillo',
+    price: '19€',
+    img: 'https://images.unsplash.com/photo-1563379926898-05f4575a45d8?w=900&q=80',
   },
   {
-    id: 'costra-hongos',
+    id: 'chuleta-brasa',
     n: '05',
-    name: 'Costra de queso y hongos',
-    sub: 'Epazote / cebolla asada / salsa roja',
-    price: '$175',
-    img: 'https://images.unsplash.com/photo-1615870216519-2f9fa575fa5c?w=900&q=80',
-  },
-  {
-    id: 'pollo-adobado',
-    n: '06',
-    name: 'Pollo adobado a las brasas',
-    sub: 'Frijoles / ensalada de hierbas / tortillas',
-    price: '$280',
+    name: 'Chuleta a la brasa',
+    sub: 'Piquillos / patata panadera / jugo reducido',
+    price: '32€',
     img: 'https://images.unsplash.com/photo-1529692236671-f1f6cf9683ba?w=900&q=80',
   },
   {
-    id: 'flan-cajeta',
+    id: 'alcachofas',
+    n: '06',
+    name: 'Alcachofas confitadas',
+    sub: 'Jamón / yema curada / fondo de ave',
+    price: '17€',
+    img: 'https://images.unsplash.com/photo-1543353071-873f17a7a088?w=900&q=80',
+  },
+  {
+    id: 'tarta-queso',
     n: '07',
-    name: 'Flan de cajeta quemada',
-    sub: 'Sal de Colima / nuez / crema fresca',
-    price: '$120',
-    img: 'https://images.unsplash.com/photo-1551024506-0bccd828d307?w=900&q=80',
+    name: 'Tarta de queso tostada',
+    sub: 'Centro cremoso / sal / nata fresca',
+    price: '9€',
+    img: 'https://images.unsplash.com/photo-1533134242443-d4fd215305ad?w=900&q=80',
   },
 ]
 
@@ -80,8 +80,8 @@ export default function MenuPage() {
         <section className="relative overflow-hidden">
           <div className="absolute inset-0">
             <Image
-              src="https://images.unsplash.com/photo-1552332386-f8dd00dc2f85?w=1800&q=85"
-              alt="Mesa mexicana con tacos, salsas y platos para compartir"
+              src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=1800&q=85"
+              alt="Mesa de restaurante espanol con platos para compartir"
               fill
               priority
               sizes="100vw"
@@ -95,15 +95,15 @@ export default function MenuPage() {
             <div className="md:col-span-7">
               <span className="label-light block mb-8">(00) Carta actual / {tenant.city}</span>
               <h1 className="display max-w-[9ch] text-[clamp(58px,12vw,188px)]">
-                Menu<br /><em>con</em><br />antojo<span className="text-rust">.</span>
+                Menu<br /><em>para</em><br />compartir<span className="text-rust">.</span>
               </h1>
             </div>
 
             <div className="md:col-span-4 md:col-start-9 md:self-end">
               <p className="max-w-[38ch] text-base leading-relaxed text-bone/78 md:text-lg">
-                Una carta flexible para {tenant.name}: platos que se entienden
-                rapido, fotos que venden hambre y una estructura que no se siente
-                como restaurante de premio.
+                Una carta flexible para {tenant.name}: tapas, brasa, platos al
+                centro y postres reconocibles. Cuidada, clara y pensada para
+                reservas reales.
               </p>
               <div className="mt-8 flex flex-col gap-3 sm:flex-row">
                 <Link href="/reserve" className="btn btn-light border-bone text-bone" data-cursor="BOOK">
@@ -180,9 +180,9 @@ export default function MenuPage() {
 
           <div className="mt-12 md:mt-16 flex flex-col md:flex-row gap-6 md:items-center justify-between">
             <p className="max-w-[42ch] text-bone/65 text-sm leading-relaxed">
-              El precio y los platos son demo, pero la estructura ya sirve para
-              vender a restaurantes: visual, clara, mobile y con llamada directa
-              a reservar.
+              La carta puede cambiar por temporada, ciudad o cliente. La
+              estructura mantiene lo importante: visual, clara, mobile y con
+              llamada directa a reservar.
             </p>
             <Link href="/reserve" className="btn btn-light text-bone border-bone" data-cursor="BOOK">
               <span>Reservar mesa</span>

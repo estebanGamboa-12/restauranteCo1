@@ -15,38 +15,38 @@ export type Tenant = {
 }
 
 const DEMO_TENANTS: Record<string, Partial<Tenant>> = {
-  'casa-maiz': {
-    name: 'Casa Maiz',
-    area: 'Roma Norte',
-    city: 'CDMX',
-    phone: '+52 55 1234 9876',
-    phoneHref: '+525512349876',
-    email: 'reservas@casa-maiz.mx',
-    address: 'Colima 184, Roma Norte, CDMX',
+  'casa-brasa': {
+    name: 'Casa Brasa',
+    area: 'Chueca',
+    city: 'Madrid',
+    phone: '+34 91 234 5678',
+    phoneHref: '+34912345678',
+    email: 'reservas@casabrasa.es',
+    address: 'Calle del Barquillo 18, 28004 Madrid',
   },
-  'taqueria-norte': {
-    name: 'Taqueria Norte',
-    area: 'San Pedro',
-    city: 'Monterrey',
-    phone: '+52 81 2244 1190',
-    phoneHref: '+528122441190',
-    email: 'hola@taquerianorte.mx',
-    address: 'Calzada del Valle 320, Monterrey',
+  'taberna-norte': {
+    name: 'Taberna Norte',
+    area: 'El Born',
+    city: 'Barcelona',
+    phone: '+34 93 456 7890',
+    phoneHref: '+34934567890',
+    email: 'hola@tabernanorte.es',
+    address: 'Carrer del Rec 24, 08003 Barcelona',
   },
 }
 
 const DEFAULT_TENANT: Tenant = {
-  slug: 'casa-maiz',
-  name: 'Casa Maiz',
-  city: 'CDMX',
-  area: 'Roma Norte',
-  phone: '+52 55 1234 9876',
-  phoneHref: '+525512349876',
-  email: 'reservas@casa-maiz.mx',
-  address: 'Colima 184, Roma Norte, CDMX',
-  hours: 'Mar - Dom / 13:00 - 23:30',
-  cuisine: 'Cocina mexicana de barrio',
-  established: 'Est. 2021',
+  slug: 'casa-brasa',
+  name: 'Casa Brasa',
+  city: 'Madrid',
+  area: 'Chueca',
+  phone: '+34 91 234 5678',
+  phoneHref: '+34912345678',
+  email: 'reservas@casabrasa.es',
+  address: 'Calle del Barquillo 18, 28004 Madrid',
+  hours: 'Mar - Dom / 13:30 - 00:00',
+  cuisine: 'Cocina espanola de brasa',
+  established: 'Est. 2020',
 }
 
 function titleFromSlug(slug: string) {

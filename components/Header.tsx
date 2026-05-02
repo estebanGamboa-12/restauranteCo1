@@ -6,7 +6,7 @@ import { motion } from 'framer-motion'
 
 const darkRoutes = ['/menu']
 
-export default function Header({ brandName = 'Casa Maiz' }: { brandName?: string }) {
+export default function Header({ brandName = 'Casa Brasa' }: { brandName?: string }) {
   const [scrolled, setScrolled] = useState(false)
   const pathname = usePathname()
   const isDarkPage = darkRoutes.some((route) => pathname === route || pathname.startsWith(`${route}/`))

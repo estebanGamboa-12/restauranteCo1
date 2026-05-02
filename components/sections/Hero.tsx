@@ -4,7 +4,7 @@ import Image from 'next/image'
 import type { Tenant } from '@/lib/tenant'
 
 const easeOut = [0.19, 1, 0.22, 1] as const
-const heroImage = 'https://images.unsplash.com/photo-1552332386-f8dd00dc2f85?w=1800&q=85'
+const heroImage = 'https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=1800&q=85'
 
 const fadeUp = {
   hidden: { y: '110%' },
@@ -17,7 +17,7 @@ export default function Hero({ tenant }: { tenant: Tenant }) {
       <div className="absolute inset-0 -z-10">
         <Image
           src={heroImage}
-          alt="Mesa mexicana con tacos, salsas y platillos para compartir"
+          alt="Mesa de restaurante espanol con platos para compartir"
           fill
           priority
           sizes="100vw"
@@ -37,7 +37,7 @@ export default function Hero({ tenant }: { tenant: Tenant }) {
           {tenant.cuisine} / {tenant.city} / {tenant.established}
         </span>
         <span className="label hidden md:inline-block max-w-[28ch] text-right">
-          Comal abierto / mesa tranquila / reserva flexible
+          Brasa abierta / barra viva / reserva flexible
         </span>
       </motion.div>
 
@@ -54,12 +54,12 @@ export default function Hero({ tenant }: { tenant: Tenant }) {
         </div>
         <div className="reveal-clip block">
           <motion.span variants={fadeUp} className="block">
-            comida <em>con</em>
+            comer <em>bien</em>
           </motion.span>
         </div>
         <div className="reveal-clip block">
           <motion.span variants={fadeUp} className="block">
-            antojo<span className="text-rust">.</span>
+            sin postureo<span className="text-rust">.</span>
           </motion.span>
         </div>
       </motion.h1>
@@ -71,9 +71,9 @@ export default function Hero({ tenant }: { tenant: Tenant }) {
           transition={{ delay: 2, duration: 0.9, ease: easeOut }}
           className="md:col-span-4 text-sm md:text-base leading-relaxed max-w-[38ch] text-ink/78"
         >
-          Una mesa de barrio con luz baja, maiz caliente y platos para compartir.
-          La experiencia se siente cuidada, pero sigue siendo cercana: buena
-          comida, buena bebida y sobremesa sin prisa.
+          Una mesa de barrio con luz baja, brasa, producto de temporada y platos
+          para compartir. Se siente cuidada, pero cercana: buena comida, buen
+          vino y sobremesa sin prisa.
         </motion.p>
 
         <motion.div

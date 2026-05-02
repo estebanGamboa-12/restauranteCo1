@@ -37,7 +37,7 @@ export default function Loader() {
             </span>
             <span className="hidden md:flex flex-col items-end gap-2">
               <span className="label-light">Preparando mesa</span>
-              <span className="font-serif italic text-2xl">al comal</span>
+              <span className="font-serif italic text-2xl">a la brasa</span>
             </span>
           </div>
 
@@ -49,7 +49,7 @@ export default function Loader() {
           </div>
 
           <div className="flex justify-between px-6 md:px-10 lg:px-16 py-5">
-            <span className="label-light">Mexico / Reservas</span>
+            <span className="label-light">Espana / Reservas</span>
             <span className="label-light">Abriendo cocina</span>
           </div>
         </motion.div>
