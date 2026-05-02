@@ -23,8 +23,8 @@ export default function Home() {
           `${tenant.name} - ${tenant.cuisine}`,
           `${tenant.city} / ${tenant.area}`,
           tenant.established,
-          'Pan de masa madre',
-          'Vermu y sobremesa',
+          'Arepa al carbon',
+          'Aguardiente y sobremesa',
           'Menu para compartir',
           'Reservas abiertas',
         ]}

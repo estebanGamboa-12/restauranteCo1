@@ -8,12 +8,12 @@ import { getTenant } from '@/lib/tenant'
 export const metadata: Metadata = {
   title: 'Historias',
   description:
-    'Agenda, cocina y novedades de Casa Brasa.',
+    'Agenda, cocina y novedades de Casa Arepa.',
   alternates: { canonical: '/journal' },
   openGraph: {
-    title: 'Historias / Casa Brasa',
+    title: 'Historias / Casa Arepa',
     description:
-      'Agenda, cocina y novedades de Casa Brasa.',
+      'Agenda, cocina y novedades de Casa Arepa.',
   },
 }
 

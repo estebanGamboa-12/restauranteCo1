@@ -6,31 +6,31 @@ import Link from 'next/link'
 const DISHES = [
   {
     n: '01',
-    name: 'Croqueta de jamon iberico',
-    sub: 'Bechamel lenta / papada / pan crujiente',
-    img: 'https://images.unsplash.com/photo-1559847844-5315695dadae?w=1200&q=80',
-    href: '/menu#croqueta-jamon',
+    name: 'Arepa de choclo y queso',
+    sub: 'Maiz dulce / queso costeño / mantequilla',
+    img: 'https://images.unsplash.com/photo-1565299585323-38d6b0865b47?w=1200&q=80',
+    href: '/menu#arepa-choclo',
   },
   {
     n: '02',
-    name: 'Tortilla jugosa',
-    sub: 'Patata agria / cebolla confitada / yema',
-    img: 'https://images.unsplash.com/photo-1604909052743-94e838986d24?w=1200&q=80',
-    href: '/menu#tortilla-jugosa',
+    name: 'Empanadas de ajiaco',
+    sub: 'Pollo / papa criolla / aji de la casa',
+    img: 'https://images.unsplash.com/photo-1613514785940-daed07799d9b?w=1200&q=80',
+    href: '/menu#empanadas-ajiaco',
   },
   {
     n: '03',
-    name: 'Pulpo a la brasa',
-    sub: 'Pimenton / patata rota / aceite de oliva',
-    img: 'https://images.unsplash.com/photo-1625944230945-1b7dd3b949ab?w=1200&q=80',
-    href: '/menu#pulpo-brasa',
+    name: 'Posta cartagenera',
+    sub: 'Jugo oscuro / arroz con coco / platano',
+    img: 'https://images.unsplash.com/photo-1529692236671-f1f6cf9683ba?w=1200&q=80',
+    href: '/menu#posta-cartagenera',
   },
   {
     n: '04',
-    name: 'Tarta de queso tostada',
-    sub: 'Centro cremoso / sal / nata fresca',
+    name: 'Tres leches de cafe',
+    sub: 'Arequipe / cafe colombiano / crema',
     img: 'https://images.unsplash.com/photo-1533134242443-d4fd215305ad?w=1200&q=80',
-    href: '/menu#tarta-queso',
+    href: '/menu#tres-leches',
   },
 ]
 
@@ -91,8 +91,8 @@ export default function Dishes() {
 
         <div className="mt-12 md:mt-24 flex flex-col md:flex-row items-start md:items-end justify-between gap-6">
           <p className="max-w-[42ch] text-base md:text-lg leading-relaxed text-ink/70">
-            La carta cambia con temporada y mercado, pero siempre deja claro lo
-            importante: producto, brasa, buen pan y platos que se comparten facil.
+            La carta cambia con temporada y plaza, pero siempre deja claro lo
+            importante: maiz, guiso, brasa, aji y platos que se comparten facil.
           </p>
           <Link href="/menu" className="btn btn-dark text-ink" data-cursor="VIEW">
             <span>Ver carta completa</span>

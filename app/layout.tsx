@@ -32,30 +32,30 @@ const jetbrains = JetBrains_Mono({
 export const metadata: Metadata = {
   metadataBase: new URL('https://esteban-dev.com'),
   title: {
-    default: 'Casa Brasa - Restaurante en Madrid',
-    template: '%s / Casa Brasa',
+    default: 'Casa Arepa - Restaurante en Bogota',
+    template: '%s / Casa Arepa',
   },
   description:
-    'Demo multi-cliente para restaurantes en Espana con reservas, carta, ambiente y datos adaptados por subdominio.',
+    'Demo multi-cliente para restaurantes en Colombia con reservas, carta, ambiente y datos adaptados por subdominio.',
   keywords: [
-    'restaurante madrid',
-    'restaurante espana',
+    'restaurante bogota',
+    'restaurante colombia',
     'reservas restaurante',
     'web para restaurantes',
-    'taberna madrid',
-    'cocina espanola',
+    'cocina colombiana',
+    'restaurante chapinero',
   ],
   authors: [{ name: 'Esteban Dev' }],
   openGraph: {
     type: 'website',
-    locale: 'es_ES',
-    siteName: 'Casa Brasa',
-    title: 'Casa Brasa - Restaurante en Madrid',
+    locale: 'es_CO',
+    siteName: 'Casa Arepa',
+    title: 'Casa Arepa - Restaurante en Bogota',
     description:
-      'Una demo elegante para restaurantes en Espana, lista para subdominios por cliente.',
+      'Una demo elegante para restaurantes en Colombia, lista para subdominios por cliente.',
     images: [
       {
-        url: 'https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=1200&q=80',
+        url: 'https://images.unsplash.com/photo-1551218808-94e220e084d2?w=1200&q=80',
         width: 1200,
         height: 630,
       },
@@ -63,8 +63,8 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Casa Brasa - Restaurante en Madrid',
-    description: 'Demo multi-cliente para restaurantes en Espana.',
+    title: 'Casa Arepa - Restaurante en Bogota',
+    description: 'Demo multi-cliente para restaurantes en Colombia.',
   },
   robots: { index: true, follow: true, googleBot: { index: true, follow: true } },
   alternates: { canonical: '/' },
@@ -73,37 +73,37 @@ export const metadata: Metadata = {
 const restaurantLd = {
   '@context': 'https://schema.org',
   '@type': 'Restaurant',
-  name: 'Casa Brasa',
-  description: 'Cocina espanola de brasa con reservas online.',
-  url: 'https://casa-brasa.esteban-dev.com',
-  telephone: '+34 91 234 5678',
-  email: 'reservas@casabrasa.es',
-  priceRange: '€€',
-  servesCuisine: 'Spanish',
+  name: 'Casa Arepa',
+  description: 'Cocina colombiana contemporanea con reservas online.',
+  url: 'https://casa-arepa.esteban-dev.com',
+  telephone: '+57 601 234 5678',
+  email: 'reservas@casaarepa.co',
+  priceRange: '$$',
+  servesCuisine: 'Colombian',
   address: {
     '@type': 'PostalAddress',
-    streetAddress: 'Calle del Barquillo 18',
-    addressLocality: 'Madrid',
-    postalCode: '28004',
-    addressCountry: 'ES',
+    streetAddress: 'Calle 69a #5-34',
+    addressLocality: 'Bogota',
+    postalCode: '110231',
+    addressCountry: 'CO',
   },
   openingHoursSpecification: [
     {
       '@type': 'OpeningHoursSpecification',
       dayOfWeek: ['Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'],
-      opens: '13:30',
-      closes: '00:00',
+      opens: '12:00',
+      closes: '23:30',
     },
   ],
   acceptsReservations: 'True',
-  image: 'https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=1200&q=80',
+  image: 'https://images.unsplash.com/photo-1551218808-94e220e084d2?w=1200&q=80',
 }
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   const tenant = getTenant()
 
   return (
-    <html lang="es-ES" className={`${interTight.variable} ${instrument.variable} ${jetbrains.variable}`}>
+    <html lang="es-CO" className={`${interTight.variable} ${instrument.variable} ${jetbrains.variable}`}>
       <head>
         <script
           type="application/ld+json"

@@ -33,13 +33,13 @@ export default function Manifesto({ tenant }: { tenant: Tenant }) {
           No hacemos<br />
           ceremonia.<br />
           <em>Hacemos</em><br />
-          <em>sobremesa</em><span className="text-rust">.</span>
+          <em>parche</em><span className="text-rust">.</span>
         </motion.h2>
 
         <div className="grid grid-cols-12 gap-6 mt-16 md:mt-32">
           <p className="col-span-12 md:col-span-5 md:col-start-7 text-base md:text-lg leading-[1.6] text-bone/80">
             {tenant.name} mantiene el tono sobrio de una mesa especial, pero baja
-            la tension: producto de mercado, brasas, pan caliente, vino por copas
+            la tension: producto de plaza, arepas calientes, brasa, jugos de casa
             y servicio atento sin sentirse rigido. Cada subdominio puede adaptar
             nombre, ciudad y contacto sin perder esta direccion visual.
           </p>

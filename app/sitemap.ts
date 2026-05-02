@@ -2,7 +2,7 @@ import type { MetadataRoute } from 'next'
 import { getAllPosts } from '@/lib/posts'
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const base = 'https://casa-brasa.esteban-dev.com'
+  const base = 'https://casa-arepa.esteban-dev.com'
   const now = new Date()
 
   const fixed = ['', '/menu', '/journal', '/reserve'].map((path) => ({

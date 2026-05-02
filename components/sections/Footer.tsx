@@ -2,17 +2,17 @@ import Link from 'next/link'
 import type { Tenant } from '@/lib/tenant'
 
 const fallbackTenant: Tenant = {
-  slug: 'casa-brasa',
-  name: 'Casa Brasa',
-  city: 'Madrid',
-  area: 'Chueca',
-  phone: '+34 91 234 5678',
-  phoneHref: '+34912345678',
-  email: 'reservas@casabrasa.es',
-  address: 'Calle del Barquillo 18, 28004 Madrid',
-  hours: 'Mar - Dom / 13:30 - 00:00',
-  cuisine: 'Cocina espanola de brasa',
-  established: 'Est. 2020',
+  slug: 'casa-arepa',
+  name: 'Casa Arepa',
+  city: 'Bogota',
+  area: 'Chapinero',
+  phone: '+57 601 234 5678',
+  phoneHref: '+576012345678',
+  email: 'reservas@casaarepa.co',
+  address: 'Calle 69a #5-34, Chapinero, Bogota',
+  hours: 'Mar - Dom / 12:00 - 23:30',
+  cuisine: 'Cocina colombiana contemporanea',
+  established: 'Est. 2021',
 }
 
 export default function Footer({ tenant = fallbackTenant }: { tenant?: Tenant }) {
@@ -66,7 +66,7 @@ export default function Footer({ tenant = fallbackTenant }: { tenant?: Tenant })
           </p>
           <div className="flex flex-col md:items-end gap-1 label-light">
             <span>{year} {tenant.name} / {tenant.city}</span>
-            <span>Demo restaurantes Espana / esteban-dev.com</span>
+            <span>Demo restaurantes Colombia / esteban-dev.com</span>
           </div>
         </div>
       </div>

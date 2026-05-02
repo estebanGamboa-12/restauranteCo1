@@ -4,7 +4,7 @@ import Image from 'next/image'
 import type { Tenant } from '@/lib/tenant'
 
 const easeOut = [0.19, 1, 0.22, 1] as const
-const heroImage = 'https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=1800&q=85'
+const heroImage = 'https://images.unsplash.com/photo-1551218808-94e220e084d2?w=1800&q=85'
 
 const fadeUp = {
   hidden: { y: '110%' },
@@ -17,7 +17,7 @@ export default function Hero({ tenant }: { tenant: Tenant }) {
       <div className="absolute inset-0 -z-10">
         <Image
           src={heroImage}
-          alt="Mesa de restaurante espanol con platos para compartir"
+          alt="Mesa de restaurante colombiano con platos para compartir"
           fill
           priority
           sizes="100vw"
@@ -37,7 +37,7 @@ export default function Hero({ tenant }: { tenant: Tenant }) {
           {tenant.cuisine} / {tenant.city} / {tenant.established}
         </span>
         <span className="label hidden md:inline-block max-w-[28ch] text-right">
-          Brasa abierta / barra viva / reserva flexible
+          Brasa abierta / mesa viva / reserva flexible
         </span>
       </motion.div>
 
@@ -54,12 +54,12 @@ export default function Hero({ tenant }: { tenant: Tenant }) {
         </div>
         <div className="reveal-clip block">
           <motion.span variants={fadeUp} className="block">
-            comer <em>bien</em>
+            sabor <em>de</em>
           </motion.span>
         </div>
         <div className="reveal-clip block">
           <motion.span variants={fadeUp} className="block">
-            sin postureo<span className="text-rust">.</span>
+            barrio<span className="text-rust">.</span>
           </motion.span>
         </div>
       </motion.h1>
@@ -71,9 +71,9 @@ export default function Hero({ tenant }: { tenant: Tenant }) {
           transition={{ delay: 2, duration: 0.9, ease: easeOut }}
           className="md:col-span-4 text-sm md:text-base leading-relaxed max-w-[38ch] text-ink/78"
         >
-          Una mesa de barrio con luz baja, brasa, producto de temporada y platos
-          para compartir. Se siente cuidada, pero cercana: buena comida, buen
-          vino y sobremesa sin prisa.
+          Una mesa colombiana con luz baja, arepas calientes, brasa, producto de
+          plaza y platos para compartir. Cuidada, cercana y pensada para quedarse
+          en sobremesa.
         </motion.p>
 
         <motion.div

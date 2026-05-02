@@ -15,38 +15,38 @@ export type Tenant = {
 }
 
 const DEMO_TENANTS: Record<string, Partial<Tenant>> = {
-  'casa-brasa': {
-    name: 'Casa Brasa',
-    area: 'Chueca',
-    city: 'Madrid',
-    phone: '+34 91 234 5678',
-    phoneHref: '+34912345678',
-    email: 'reservas@casabrasa.es',
-    address: 'Calle del Barquillo 18, 28004 Madrid',
+  'casa-arepa': {
+    name: 'Casa Arepa',
+    area: 'Chapinero',
+    city: 'Bogota',
+    phone: '+57 601 234 5678',
+    phoneHref: '+576012345678',
+    email: 'reservas@casaarepa.co',
+    address: 'Calle 69a #5-34, Chapinero, Bogota',
   },
-  'taberna-norte': {
-    name: 'Taberna Norte',
-    area: 'El Born',
-    city: 'Barcelona',
-    phone: '+34 93 456 7890',
-    phoneHref: '+34934567890',
-    email: 'hola@tabernanorte.es',
-    address: 'Carrer del Rec 24, 08003 Barcelona',
+  'mesa-caribe': {
+    name: 'Mesa Caribe',
+    area: 'Getsemani',
+    city: 'Cartagena',
+    phone: '+57 605 678 9012',
+    phoneHref: '+576056789012',
+    email: 'hola@mesacaribe.co',
+    address: 'Calle del Espiritu Santo 29-80, Cartagena',
   },
 }
 
 const DEFAULT_TENANT: Tenant = {
-  slug: 'casa-brasa',
-  name: 'Casa Brasa',
-  city: 'Madrid',
-  area: 'Chueca',
-  phone: '+34 91 234 5678',
-  phoneHref: '+34912345678',
-  email: 'reservas@casabrasa.es',
-  address: 'Calle del Barquillo 18, 28004 Madrid',
-  hours: 'Mar - Dom / 13:30 - 00:00',
-  cuisine: 'Cocina espanola de brasa',
-  established: 'Est. 2020',
+  slug: 'casa-arepa',
+  name: 'Casa Arepa',
+  city: 'Bogota',
+  area: 'Chapinero',
+  phone: '+57 601 234 5678',
+  phoneHref: '+576012345678',
+  email: 'reservas@casaarepa.co',
+  address: 'Calle 69a #5-34, Chapinero, Bogota',
+  hours: 'Mar - Dom / 12:00 - 23:30',
+  cuisine: 'Cocina colombiana contemporanea',
+  established: 'Est. 2021',
 }
 
 function titleFromSlug(slug: string) {

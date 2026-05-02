@@ -7,65 +7,65 @@ import { getTenant } from '@/lib/tenant'
 export const metadata: Metadata = {
   title: 'Menu',
   description:
-    'Carta espanola para compartir: croquetas, tortilla, brasa, arroces y postres de casa.',
+    'Carta colombiana para compartir: arepas, empanadas, brasa, arroces y postres de casa.',
   alternates: { canonical: '/menu' },
 }
 
 const COURSES = [
   {
-    id: 'croqueta-jamon',
+    id: 'arepa-choclo',
     n: '01',
-    name: 'Croqueta de jamon iberico',
-    sub: 'Bechamel lenta / papada / pan crujiente',
-    price: '4€',
-    img: 'https://images.unsplash.com/photo-1559847844-5315695dadae?w=900&q=80',
+    name: 'Arepa de choclo y queso',
+    sub: 'Maiz dulce / queso costeño / mantequilla',
+    price: '$22k',
+    img: 'https://images.unsplash.com/photo-1565299585323-38d6b0865b47?w=900&q=80',
   },
   {
-    id: 'tortilla-jugosa',
+    id: 'empanadas-ajiaco',
     n: '02',
-    name: 'Tortilla jugosa',
-    sub: 'Patata agria / cebolla confitada / yema',
-    price: '14€',
-    img: 'https://images.unsplash.com/photo-1604909052743-94e838986d24?w=900&q=80',
+    name: 'Empanadas de ajiaco',
+    sub: 'Pollo / papa criolla / aji de la casa',
+    price: '$28k',
+    img: 'https://images.unsplash.com/photo-1613514785940-daed07799d9b?w=900&q=80',
   },
   {
-    id: 'pulpo-brasa',
+    id: 'posta-cartagenera',
     n: '03',
-    name: 'Pulpo a la brasa',
-    sub: 'Pimenton / patata rota / aceite de oliva',
-    price: '24€',
-    img: 'https://images.unsplash.com/photo-1625944230945-1b7dd3b949ab?w=900&q=80',
-  },
-  {
-    id: 'arroz-setas',
-    n: '04',
-    name: 'Arroz meloso de setas',
-    sub: 'Caldo tostado / parmesano / tomillo',
-    price: '19€',
-    img: 'https://images.unsplash.com/photo-1563379926898-05f4575a45d8?w=900&q=80',
-  },
-  {
-    id: 'chuleta-brasa',
-    n: '05',
-    name: 'Chuleta a la brasa',
-    sub: 'Piquillos / patata panadera / jugo reducido',
-    price: '32€',
+    name: 'Posta cartagenera',
+    sub: 'Jugo oscuro / arroz con coco / platano',
+    price: '$54k',
     img: 'https://images.unsplash.com/photo-1529692236671-f1f6cf9683ba?w=900&q=80',
   },
   {
-    id: 'alcachofas',
-    n: '06',
-    name: 'Alcachofas confitadas',
-    sub: 'Jamón / yema curada / fondo de ave',
-    price: '17€',
-    img: 'https://images.unsplash.com/photo-1543353071-873f17a7a088?w=900&q=80',
+    id: 'ajiaco-corto',
+    n: '04',
+    name: 'Ajiaco corto de la casa',
+    sub: 'Guasca / alcaparra / crema / aguacate',
+    price: '$42k',
+    img: 'https://images.unsplash.com/photo-1547592180-85f173990554?w=900&q=80',
   },
   {
-    id: 'tarta-queso',
+    id: 'sobrebarriga-brasa',
+    n: '05',
+    name: 'Sobrebarriga a la brasa',
+    sub: 'Hogao / yuca / ensalada criolla',
+    price: '$58k',
+    img: 'https://images.unsplash.com/photo-1546964124-0cce460f38ef?w=900&q=80',
+  },
+  {
+    id: 'aborrajado',
+    n: '06',
+    name: 'Aborrajado de queso',
+    sub: 'Platano maduro / queso / miel de panela',
+    price: '$26k',
+    img: 'https://images.unsplash.com/photo-1551024506-0bccd828d307?w=900&q=80',
+  },
+  {
+    id: 'tres-leches',
     n: '07',
-    name: 'Tarta de queso tostada',
-    sub: 'Centro cremoso / sal / nata fresca',
-    price: '9€',
+    name: 'Tres leches de cafe',
+    sub: 'Arequipe / cafe colombiano / crema',
+    price: '$24k',
     img: 'https://images.unsplash.com/photo-1533134242443-d4fd215305ad?w=900&q=80',
   },
 ]
@@ -80,8 +80,8 @@ export default function MenuPage() {
         <section className="relative overflow-hidden">
           <div className="absolute inset-0">
             <Image
-              src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=1800&q=85"
-              alt="Mesa de restaurante espanol con platos para compartir"
+              src="https://images.unsplash.com/photo-1551218808-94e220e084d2?w=1800&q=85"
+              alt="Mesa de restaurante colombiano con platos para compartir"
               fill
               priority
               sizes="100vw"
@@ -101,9 +101,9 @@ export default function MenuPage() {
 
             <div className="md:col-span-4 md:col-start-9 md:self-end">
               <p className="max-w-[38ch] text-base leading-relaxed text-bone/78 md:text-lg">
-                Una carta flexible para {tenant.name}: tapas, brasa, platos al
-                centro y postres reconocibles. Cuidada, clara y pensada para
-                reservas reales.
+                Una carta flexible para {tenant.name}: arepas, guisos, brasa,
+                platos al centro y postres reconocibles. Cuidada, clara y
+                pensada para reservas reales.
               </p>
               <div className="mt-8 flex flex-col gap-3 sm:flex-row">
                 <Link href="/reserve" className="btn btn-light border-bone text-bone" data-cursor="BOOK">
