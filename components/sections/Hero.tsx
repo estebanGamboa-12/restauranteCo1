@@ -17,7 +17,7 @@ export default function Hero({ tenant }: { tenant: Tenant }) {
       <div className="absolute inset-0 -z-10">
         <Image
           src={heroImage}
-          alt="Mesa de restaurante colombiano con platos para compartir"
+          alt="Mesa de restaurante con platos para compartir"
           fill
           priority
           sizes="100vw"
@@ -71,9 +71,9 @@ export default function Hero({ tenant }: { tenant: Tenant }) {
           transition={{ delay: 2, duration: 0.9, ease: easeOut }}
           className="md:col-span-4 text-sm md:text-base leading-relaxed max-w-[38ch] text-ink/78"
         >
-          Una mesa colombiana con luz baja, arepas calientes, brasa, producto de
-          plaza y platos para compartir. Cuidada, cercana y pensada para quedarse
-          en sobremesa.
+          Una mesa cuidada, con luz baja, producto de mercado, cocina de casa y
+          platos para compartir. Cercana, flexible y pensada para quedarse en
+          sobremesa.
         </motion.p>
 
         <motion.div

@@ -3,11 +3,13 @@ import { motion, useScroll, useTransform } from 'framer-motion'
 import { useRef } from 'react'
 import Link from 'next/link'
 import type { Tenant } from '@/lib/tenant'
+import { getMarketContent } from '@/lib/site-content'
 
 export default function Reserve({ tenant }: { tenant: Tenant }) {
   const ref = useRef<HTMLDivElement>(null)
   const { scrollYProgress } = useScroll({ target: ref, offset: ['start end', 'end start'] })
   const y = useTransform(scrollYProgress, [0, 1], ['8%', '-8%'])
+  const content = getMarketContent(tenant.market)
 
   return (
     <section
@@ -53,7 +55,7 @@ export default function Reserve({ tenant }: { tenant: Tenant }) {
             <div>
               <span className="label-light block mb-1">Horario</span>
               <p className="text-base leading-relaxed">
-                {tenant.hours}<br />Comida, cena y sobremesa.
+                {tenant.hours}<br />{content.reserveNote}
               </p>
             </div>
           </div>

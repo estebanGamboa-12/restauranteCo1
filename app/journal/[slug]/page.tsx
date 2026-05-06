@@ -9,12 +9,18 @@ import { getTenant } from '@/lib/tenant'
 type Params = { slug: string }
 
 export function generateStaticParams() {
-  return getAllPosts().map((p) => ({ slug: p.slug }))
+  return [
+    ...getAllPosts('co').map((p) => ({ slug: p.slug })),
+    ...getAllPosts('esp').map((p) => ({ slug: p.slug })),
+    ...getAllPosts('mxn').map((p) => ({ slug: p.slug })),
+  ]
 }
 
 export async function generateMetadata({ params }: { params: Params }): Promise<Metadata> {
-  const post = getPost(params.slug)
+  const tenant = getTenant()
+  const post = getPost(params.slug, tenant.market)
   if (!post) return {}
+
   return {
     title: post.title,
     description: post.excerpt,
@@ -37,8 +43,8 @@ export async function generateMetadata({ params }: { params: Params }): Promise<
 }
 
 export default function PostPage({ params }: { params: Params }) {
-  const post = getPost(params.slug)
   const tenant = getTenant()
+  const post = getPost(params.slug, tenant.market)
   if (!post) notFound()
 
   const articleLd = {
@@ -50,7 +56,7 @@ export default function PostPage({ params }: { params: Params }) {
     datePublished: post.date,
     author: { '@type': 'Person', name: post.author },
     publisher: { '@type': 'Organization', name: tenant.name },
-    mainEntityOfPage: `https://${tenant.slug}.esteban-dev.com/journal/${post.slug}`,
+    mainEntityOfPage: `${tenant.baseUrl}/journal/${post.slug}`,
   }
 
   return (
@@ -69,7 +75,7 @@ export default function PostPage({ params }: { params: Params }) {
             </h1>
             <div className="flex flex-wrap gap-x-10 gap-y-2 label">
               <span>Por {post.author}</span>
-              <time dateTime={post.date}>{formatDate(post.date)}</time>
+              <time dateTime={post.date}>{formatDate(post.date, tenant.locale)}</time>
               <span>{post.readTime} min</span>
             </div>
           </header>

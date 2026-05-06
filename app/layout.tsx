@@ -29,81 +29,84 @@ const jetbrains = JetBrains_Mono({
   display: 'swap',
 })
 
-export const metadata: Metadata = {
-  metadataBase: new URL('https://esteban-dev.com'),
-  title: {
-    default: 'Casa Arepa - Restaurante en Bogota',
-    template: '%s / Casa Arepa',
-  },
-  description:
-    'Demo multi-cliente para restaurantes en Colombia con reservas, carta, ambiente y datos adaptados por subdominio.',
-  keywords: [
-    'restaurante bogota',
-    'restaurante colombia',
-    'reservas restaurante',
-    'web para restaurantes',
-    'cocina colombiana',
-    'restaurante chapinero',
-  ],
-  authors: [{ name: 'Esteban Dev' }],
-  openGraph: {
-    type: 'website',
-    locale: 'es_CO',
-    siteName: 'Casa Arepa',
-    title: 'Casa Arepa - Restaurante en Bogota',
-    description:
-      'Una demo elegante para restaurantes en Colombia, lista para subdominios por cliente.',
-    images: [
-      {
-        url: 'https://images.unsplash.com/photo-1551218808-94e220e084d2?w=1200&q=80',
-        width: 1200,
-        height: 630,
-      },
-    ],
-  },
-  twitter: {
-    card: 'summary_large_image',
-    title: 'Casa Arepa - Restaurante en Bogota',
-    description: 'Demo multi-cliente para restaurantes en Colombia.',
-  },
-  robots: { index: true, follow: true, googleBot: { index: true, follow: true } },
-  alternates: { canonical: '/' },
-}
+export function generateMetadata(): Metadata {
+  const tenant = getTenant()
+  const title = `${tenant.name} - Restaurante en ${tenant.city}`
+  const description = `${tenant.name} es una demo multi-sede para restaurantes en ${tenant.country}, con nombre, contacto y SEO adaptados por subdominio.`
 
-const restaurantLd = {
-  '@context': 'https://schema.org',
-  '@type': 'Restaurant',
-  name: 'Casa Arepa',
-  description: 'Cocina colombiana contemporanea con reservas online.',
-  url: 'https://casa-arepa.esteban-dev.com',
-  telephone: '+57 601 234 5678',
-  email: 'reservas@casaarepa.co',
-  priceRange: '$$',
-  servesCuisine: 'Colombian',
-  address: {
-    '@type': 'PostalAddress',
-    streetAddress: 'Calle 69a #5-34',
-    addressLocality: 'Bogota',
-    postalCode: '110231',
-    addressCountry: 'CO',
-  },
-  openingHoursSpecification: [
-    {
-      '@type': 'OpeningHoursSpecification',
-      dayOfWeek: ['Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'],
-      opens: '12:00',
-      closes: '23:30',
+  return {
+    metadataBase: new URL(tenant.baseUrl),
+    title: {
+      default: title,
+      template: `%s / ${tenant.name}`,
     },
-  ],
-  acceptsReservations: 'True',
-  image: 'https://images.unsplash.com/photo-1551218808-94e220e084d2?w=1200&q=80',
+    description,
+    keywords: [
+      `restaurante ${tenant.city.toLowerCase()}`,
+      `restaurante ${tenant.country.toLowerCase()}`,
+      tenant.cuisine.toLowerCase(),
+      `${tenant.name.toLowerCase()} restaurante`,
+      `subdominios ${tenant.market}`,
+      'web para restaurantes',
+    ],
+    authors: [{ name: 'Esteban Dev' }],
+    openGraph: {
+      type: 'website',
+      locale: tenant.locale,
+      siteName: tenant.name,
+      title,
+      description,
+      url: tenant.baseUrl,
+      images: [
+        {
+          url: 'https://images.unsplash.com/photo-1551218808-94e220e084d2?w=1200&q=80',
+          width: 1200,
+          height: 630,
+        },
+      ],
+    },
+    twitter: {
+      card: 'summary_large_image',
+      title,
+      description,
+    },
+    robots: { index: true, follow: true, googleBot: { index: true, follow: true } },
+    alternates: { canonical: '/' },
+  }
 }
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   const tenant = getTenant()
+  const locale = tenant.locale.replace('_', '-')
+  const restaurantLd = {
+    '@context': 'https://schema.org',
+    '@type': 'Restaurant',
+    name: tenant.name,
+    description: `${tenant.cuisine} con reservas online y experiencia adaptada por subdominio.`,
+    url: tenant.baseUrl,
+    telephone: tenant.phone,
+    email: tenant.email,
+    priceRange: '$$',
+    servesCuisine: tenant.cuisine,
+    address: {
+      '@type': 'PostalAddress',
+      streetAddress: tenant.address,
+      addressLocality: tenant.city,
+      addressCountry: tenant.country,
+    },
+    openingHoursSpecification: [
+      {
+        '@type': 'OpeningHoursSpecification',
+        dayOfWeek: ['Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'],
+        description: tenant.hours,
+      },
+    ],
+    acceptsReservations: 'True',
+    image: 'https://images.unsplash.com/photo-1551218808-94e220e084d2?w=1200&q=80',
+  }
 
   return (
-    <html lang="es-CO" className={`${interTight.variable} ${instrument.variable} ${jetbrains.variable}`}>
+    <html lang={locale} className={`${interTight.variable} ${instrument.variable} ${jetbrains.variable}`}>
       <head>
         <script
           type="application/ld+json"
@@ -111,12 +114,10 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         />
       </head>
       <body className="bg-bone text-ink antialiased">
-        <Loader />
+        <Loader market={tenant.market} />
         <Cursor />
         <Header brandName={tenant.name} />
-        <SmoothScroll>
-          {children}
-        </SmoothScroll>
+        <SmoothScroll>{children}</SmoothScroll>
       </body>
     </html>
   )

@@ -4,7 +4,7 @@ import Image from 'next/image'
 import { motion } from 'framer-motion'
 import { Post, formatDate } from '@/lib/posts'
 
-export default function Journal({ posts }: { posts: Post[] }) {
+export default function Journal({ posts, locale }: { posts: Post[]; locale: string }) {
   return (
     <section className="bg-bone py-24 md:py-40">
       <div className="container-x">
@@ -46,7 +46,7 @@ export default function Journal({ posts }: { posts: Post[] }) {
                   </span>
                 </div>
                 <div className="flex items-center justify-between mb-2 label">
-                  <time dateTime={p.date}>{formatDate(p.date)}</time>
+                  <time dateTime={p.date}>{formatDate(p.date, locale)}</time>
                   <span>{p.readTime} min</span>
                 </div>
                 <h3 className="font-sans font-semibold text-xl md:text-2xl tracking-tight2 leading-[1.15] mb-2 group-hover:italic group-hover:font-serif group-hover:font-normal transition-all duration-300">

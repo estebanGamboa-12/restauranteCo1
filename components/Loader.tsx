@@ -1,8 +1,15 @@
 'use client'
 import { useEffect, useState } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
+import type { TenantMarket } from '@/lib/tenant'
 
-export default function Loader() {
+const MARKET_LABEL: Record<TenantMarket, string> = {
+  co: 'Colombia / Reservas',
+  esp: 'Espana / Reservas',
+  mxn: 'Mexico / Reservas',
+}
+
+export default function Loader({ market }: { market: TenantMarket }) {
   const [pct, setPct] = useState(0)
   const [done, setDone] = useState(false)
 
@@ -37,7 +44,7 @@ export default function Loader() {
             </span>
             <span className="hidden md:flex flex-col items-end gap-2">
               <span className="label-light">Preparando mesa</span>
-              <span className="font-serif italic text-2xl">con arepa</span>
+              <span className="font-serif italic text-2xl">con servicio activo</span>
             </span>
           </div>
 
@@ -49,7 +56,7 @@ export default function Loader() {
           </div>
 
           <div className="flex justify-between px-6 md:px-10 lg:px-16 py-5">
-            <span className="label-light">Colombia / Reservas</span>
+            <span className="label-light">{MARKET_LABEL[market]}</span>
             <span className="label-light">Abriendo cocina</span>
           </div>
         </motion.div>

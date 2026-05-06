@@ -2,9 +2,11 @@
 import { useState } from 'react'
 import { motion } from 'framer-motion'
 import type { Tenant } from '@/lib/tenant'
+import { getMarketContent } from '@/lib/site-content'
 
 export default function ReservePageClient({ tenant }: { tenant: Tenant }) {
   const [submitted, setSubmitted] = useState(false)
+  const content = getMarketContent(tenant.market)
 
   return (
     <main className="bg-bone min-h-screen pt-32 md:pt-40 pb-24 md:pb-32">
@@ -15,8 +17,7 @@ export default function ReservePageClient({ tenant }: { tenant: Tenant }) {
             Reserva<br /><em>tu</em><br />mesa<span className="text-rust">.</span>
           </h1>
           <p className="text-base md:text-lg max-w-[40ch] leading-relaxed text-ink/75 mb-10">
-            Formulario para {tenant.name}: fecha, invitados y notas. Despues se
-            puede conectar con WhatsApp, email o un sistema de reservas real.
+            Formulario para {tenant.name}: fecha, invitados y notas. {content.reserveNote}
           </p>
           <div className="space-y-4 text-sm">
             <p><span className="label block mb-1">Telefono</span><a href={`tel:${tenant.phoneHref}`} className="font-serif italic text-2xl">{tenant.phone}</a></p>
@@ -35,7 +36,7 @@ export default function ReservePageClient({ tenant }: { tenant: Tenant }) {
               <span className="label block mb-4">Solicitud recibida</span>
               <h2 className="font-serif italic text-4xl md:text-5xl mb-4">Gracias.</h2>
               <p className="text-base text-ink/75">
-                Confirmaremos la mesa por telefono o WhatsApp.
+                {content.reserveConfirm}
               </p>
             </motion.div>
           ) : (

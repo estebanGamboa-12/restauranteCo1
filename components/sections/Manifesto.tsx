@@ -22,7 +22,7 @@ export default function Manifesto({ tenant }: { tenant: Tenant }) {
             (01) Manifiesto
           </span>
           <span className="hidden md:inline-block label-light col-span-3 col-start-10 text-right">
-            {tenant.slug}.esteban-dev.com
+            {tenant.domainLabel}
           </span>
         </div>
 
@@ -33,15 +33,14 @@ export default function Manifesto({ tenant }: { tenant: Tenant }) {
           No hacemos<br />
           ceremonia.<br />
           <em>Hacemos</em><br />
-          <em>parche</em><span className="text-rust">.</span>
+          <em>mesa</em><span className="text-rust">.</span>
         </motion.h2>
 
         <div className="grid grid-cols-12 gap-6 mt-16 md:mt-32">
           <p className="col-span-12 md:col-span-5 md:col-start-7 text-base md:text-lg leading-[1.6] text-bone/80">
-            {tenant.name} mantiene el tono sobrio de una mesa especial, pero baja
-            la tension: producto de plaza, arepas calientes, brasa, jugos de casa
-            y servicio atento sin sentirse rigido. Cada subdominio puede adaptar
-            nombre, ciudad y contacto sin perder esta direccion visual.
+            {tenant.name} mantiene un tono sobrio y una direccion visual clara,
+            pero deja que cada subdominio adapte nombre, ciudad, pais y contacto
+            sin tocar la estructura central del sitio.
           </p>
         </div>
       </div>

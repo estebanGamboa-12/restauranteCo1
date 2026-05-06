@@ -5,21 +5,24 @@ import { getAllPosts, formatDate } from '@/lib/posts'
 import Footer from '@/components/sections/Footer'
 import { getTenant } from '@/lib/tenant'
 
-export const metadata: Metadata = {
-  title: 'Historias',
-  description:
-    'Agenda, cocina y novedades de Casa Arepa.',
-  alternates: { canonical: '/journal' },
-  openGraph: {
-    title: 'Historias / Casa Arepa',
-    description:
-      'Agenda, cocina y novedades de Casa Arepa.',
-  },
+export function generateMetadata(): Metadata {
+  const tenant = getTenant()
+  const description = `Agenda, cocina y novedades de ${tenant.name}.`
+
+  return {
+    title: 'Historias',
+    description,
+    alternates: { canonical: '/journal' },
+    openGraph: {
+      title: `Historias / ${tenant.name}`,
+      description,
+    },
+  }
 }
 
 export default function JournalPage() {
-  const posts = getAllPosts()
   const tenant = getTenant()
+  const posts = getAllPosts(tenant.market)
 
   return (
     <>
@@ -49,7 +52,7 @@ export default function JournalPage() {
                     {p.title}
                   </h2>
                   <time dateTime={p.date} className="md:col-span-2 label">
-                    {formatDate(p.date)}
+                    {formatDate(p.date, tenant.locale)}
                   </time>
                   <div className="md:col-span-2 relative aspect-[4/3] img-hover">
                     <Image src={p.cover} alt={p.title} fill className="object-cover" sizes="(max-width: 768px) 100vw, 20vw" />

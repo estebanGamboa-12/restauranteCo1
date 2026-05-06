@@ -3,76 +3,23 @@ import Image from 'next/image'
 import Footer from '@/components/sections/Footer'
 import Link from 'next/link'
 import { getTenant } from '@/lib/tenant'
+import { getMarketContent } from '@/lib/site-content'
 
-export const metadata: Metadata = {
-  title: 'Menu',
-  description:
-    'Carta colombiana para compartir: arepas, empanadas, brasa, arroces y postres de casa.',
-  alternates: { canonical: '/menu' },
+export function generateMetadata(): Metadata {
+  const tenant = getTenant()
+
+  return {
+    title: 'Menu',
+    description: `Carta de ${tenant.name}: platos para compartir, cocina de producto y reservas abiertas en ${tenant.city}.`,
+    alternates: { canonical: '/menu' },
+  }
 }
-
-const COURSES = [
-  {
-    id: 'arepa-choclo',
-    n: '01',
-    name: 'Arepa de choclo y queso',
-    sub: 'Maiz dulce / queso costeño / mantequilla',
-    price: '$22k',
-    img: 'https://images.unsplash.com/photo-1565299585323-38d6b0865b47?w=900&q=80',
-  },
-  {
-    id: 'empanadas-ajiaco',
-    n: '02',
-    name: 'Empanadas de ajiaco',
-    sub: 'Pollo / papa criolla / aji de la casa',
-    price: '$28k',
-    img: 'https://images.unsplash.com/photo-1613514785940-daed07799d9b?w=900&q=80',
-  },
-  {
-    id: 'posta-cartagenera',
-    n: '03',
-    name: 'Posta cartagenera',
-    sub: 'Jugo oscuro / arroz con coco / platano',
-    price: '$54k',
-    img: 'https://images.unsplash.com/photo-1529692236671-f1f6cf9683ba?w=900&q=80',
-  },
-  {
-    id: 'ajiaco-corto',
-    n: '04',
-    name: 'Ajiaco corto de la casa',
-    sub: 'Guasca / alcaparra / crema / aguacate',
-    price: '$42k',
-    img: 'https://images.unsplash.com/photo-1547592180-85f173990554?w=900&q=80',
-  },
-  {
-    id: 'sobrebarriga-brasa',
-    n: '05',
-    name: 'Sobrebarriga a la brasa',
-    sub: 'Hogao / yuca / ensalada criolla',
-    price: '$58k',
-    img: 'https://images.unsplash.com/photo-1546964124-0cce460f38ef?w=900&q=80',
-  },
-  {
-    id: 'aborrajado',
-    n: '06',
-    name: 'Aborrajado de queso',
-    sub: 'Platano maduro / queso / miel de panela',
-    price: '$26k',
-    img: 'https://images.unsplash.com/photo-1551024506-0bccd828d307?w=900&q=80',
-  },
-  {
-    id: 'tres-leches',
-    n: '07',
-    name: 'Tres leches de cafe',
-    sub: 'Arequipe / cafe colombiano / crema',
-    price: '$24k',
-    img: 'https://images.unsplash.com/photo-1533134242443-d4fd215305ad?w=900&q=80',
-  },
-]
 
 export default function MenuPage() {
   const tenant = getTenant()
-  const featured = COURSES.slice(1, 4)
+  const content = getMarketContent(tenant.market)
+  const courses = content.courses
+  const featured = courses.slice(1, 4)
 
   return (
     <>
@@ -81,7 +28,7 @@ export default function MenuPage() {
           <div className="absolute inset-0">
             <Image
               src="https://images.unsplash.com/photo-1551218808-94e220e084d2?w=1800&q=85"
-              alt="Mesa de restaurante colombiano con platos para compartir"
+              alt="Mesa de restaurante con platos para compartir"
               fill
               priority
               sizes="100vw"
@@ -101,9 +48,7 @@ export default function MenuPage() {
 
             <div className="md:col-span-4 md:col-start-9 md:self-end">
               <p className="max-w-[38ch] text-base leading-relaxed text-bone/78 md:text-lg">
-                Una carta flexible para {tenant.name}: arepas, guisos, brasa,
-                platos al centro y postres reconocibles. Cuidada, clara y
-                pensada para reservas reales.
+                {content.menuIntro}
               </p>
               <div className="mt-8 flex flex-col gap-3 sm:flex-row">
                 <Link href="/reserve" className="btn btn-light border-bone text-bone" data-cursor="BOOK">
@@ -150,7 +95,7 @@ export default function MenuPage() {
           </div>
 
           <ul className="border-t border-bone/15">
-            {COURSES.map((c) => (
+            {courses.map((c) => (
               <li
                 key={c.n}
                 id={c.id}
@@ -180,9 +125,7 @@ export default function MenuPage() {
 
           <div className="mt-12 md:mt-16 flex flex-col md:flex-row gap-6 md:items-center justify-between">
             <p className="max-w-[42ch] text-bone/65 text-sm leading-relaxed">
-              La carta puede cambiar por temporada, ciudad o cliente. La
-              estructura mantiene lo importante: visual, clara, mobile y con
-              llamada directa a reservar.
+              {content.dishesIntro}
             </p>
             <Link href="/reserve" className="btn btn-light text-bone border-bone" data-cursor="BOOK">
               <span>Reservar mesa</span>

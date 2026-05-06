@@ -30,15 +30,14 @@ export default function Chef() {
           </h2>
 
           <p className="max-w-[48ch] text-base md:text-lg leading-[1.7] text-bone/80 mb-10">
-            El relato baja de pedestal: no hace falta vender premios para que el
-            sitio se sienta especial. La cocina habla de origen, producto,
-            tecnica y hospitalidad, con un tono mas humano para negocios reales
-            en Colombia.
+            El sitio no necesita postureo para sentirse especial. Habla de
+            producto, hospitalidad, tecnica y servicio con un tono humano, listo
+            para restaurantes de Mexico, Colombia o Espana.
           </p>
 
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-6 max-w-2xl">
             {[
-              ['01', 'Producto de plaza', 'Diario'],
+              ['01', 'Producto de mercado', 'Diario'],
               ['02', 'Guisos y brasas', 'De casa'],
               ['03', 'Servicio cercano', 'Sin rigidez'],
             ].map(([sym, label, year]) => (

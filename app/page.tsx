@@ -9,30 +9,23 @@ import Footer from '@/components/sections/Footer'
 import Marquee from '@/components/Marquee'
 import { getAllPosts } from '@/lib/posts'
 import { getTenant } from '@/lib/tenant'
+import { getTenantMarqueeItems } from '@/lib/site-content'
 
 export default function Home() {
-  const posts = getAllPosts()
   const tenant = getTenant()
+  const posts = getAllPosts(tenant.market)
 
   return (
     <main>
       <Hero tenant={tenant} />
 
       <Marquee
-        items={[
-          `${tenant.name} - ${tenant.cuisine}`,
-          `${tenant.city} / ${tenant.area}`,
-          tenant.established,
-          'Arepa al carbon',
-          'Aguardiente y sobremesa',
-          'Menu para compartir',
-          'Reservas abiertas',
-        ]}
+        items={getTenantMarqueeItems(tenant)}
         className="border-y border-ink/15 bg-bone py-6 font-sans font-medium text-[clamp(28px,4vw,56px)] tracking-tight2"
       />
 
       <Manifesto tenant={tenant} />
-      <Dishes />
+      <Dishes tenant={tenant} />
       <Gallery tenant={tenant} />
       <Chef />
 
@@ -47,7 +40,7 @@ export default function Home() {
         separator="-"
       />
 
-      <Journal posts={posts} />
+      <Journal posts={posts} locale={tenant.locale} />
       <Reserve tenant={tenant} />
       <Footer tenant={tenant} />
     </main>
